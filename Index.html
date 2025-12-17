@@ -1,0 +1,71 @@
+HTML<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularz do e-maila</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        form { margin-bottom: 20px; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        #output { white-space: pre-wrap; background: #f8f9fa; padding: 15px; border: 1px solid #ddd; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Formularz do wypełnienia e-maila</h1>
+    <p>Wypełnij pola poniżej, a następnie kliknij "Generuj e-mail", aby uzyskać gotowy tekst do wysłania.</p>
+    
+    <form id="emailForm">
+        <label for="imieNazwisko">Imię i nazwisko:</label>
+        <input type="text" id="imieNazwisko" required>
+        
+        <label for="samordningsnummer">Samordningsnummer:</label>
+        <input type="text" id="samordningsnummer" required>
+        
+        <label for="dataSpecyfikacji">Data ostatniej specyfikacji płacy (np. 2024-12-01):</label>
+        <input type="text" id="dataSpecyfikacji" required>
+        
+        <label for="numerTelefonu">Numer telefonu:</label>
+        <input type="text" id="numerTelefonu" required>
+        
+        <button type="button" onclick="generateEmail()">Generuj e-mail</button>
+    </form>
+    
+    <div id="output"></div>
+    
+    <script>
+        function generateEmail() {
+            const imieNazwisko = document.getElementById('imieNazwisko').value;
+            const samordningsnummer = document.getElementById('samordningsnummer').value;
+            const dataSpecyfikacji = document.getElementById('dataSpecyfikacji').value;
+            const numerTelefonu = document.getElementById('numerTelefonu').value;
+            
+            const template = `OBS: Jag är polsktalande och vill gärna be om kontakt/svar på mejlet på polska, om det är möjligt. Meddelandet nedan har översatts till svenska.
+            
+Hej jag heter ${imieNazwisko} mitt samordningsnummer ${samordningsnummer}.
+            
+Jag skulle vilja starta ett ärende. Min arbetsgivare Prowork Stockholm AB har ${dataSpecyfikacji} gjort otillåtet avdrag om 4000 kr för boende, från min senaste lön. Jag bifogar lönespecifikation.
+            
+Bakgrund
+Min arbetsgivare Prowork hade tidigare gjort avdrag för bostad från oss anställda på företaget som bor utanför Sverige. Vi får inte traktamente.
+Under 2024 har Prowork kontrollerats av Byggnads (Svensk Byggkontroll) som konstaterade att avdraget är fel. I samband med det 2024-11-26 träffade parterna Byggnads och Byggföretagen (för Proworks räkning) överenskommelse om att Prowork ska upphöra med avdrag från boendet för personer med samordningsnummer (personer som inte är folkbokförda i Sverige), med start från 2024-10-01.
+Uppgörelse berör företagets tillämpning av regler i § 6 p. 2.10 Byggavtalet - Tillhandahållande av logi för arbetstagare som är bosatt utanför Sverige och där tillfällig bostad fastställts.  
+Från oktober 2024 har bolaget slutat göra avdrag för boende (3500 kr) för anställda med samordningsnummer. Nu efter ett år har företaget återinfört avdraget igen.
+            
+Under hösten ändrade företaget sin inställning i frågan och meddelade oss anställda att avdraget för boende kommer återinföras för alla anställda. Företaget menade att avdraget kommer göras oberoende om de är folkbokförda i Sverige eller inte.
+            
+Återinförande av avdraget går emot det som företaget kommit överens om med Byggnads.
+Jag och flera av mina kollegor som är medlemmar i Byggnads vill därför öppna ärenden i fråga.
+            
+Bekräfta gärna genom att svara på detta mejl, om mitt mejl och bilaga kommit fram och att/när ärende har öppnats,
+            
+Tack på förhand, mitt telefonnummer ${numerTelefonu}`;
+            
+            document.getElementById('output').textContent = template;
+        }
+    </script>
+</body>
+</html>
